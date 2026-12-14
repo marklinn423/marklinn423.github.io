@@ -294,12 +294,12 @@ nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline}
   <p class="lede">The work that doesn't show up in a diagram.</p>
   <div class="lessons">
     <div class="lesson">
-      <h3>Reaching DR when HQ is down</h3>
-      <p>The DR firewall could only be managed from the IT VLAN at HQ, which is useless in the exact disaster DR exists for. I added an IKEv2 dial-up VPN on the DR firewall itself so admins can get in directly.</p>
+      <h3>Network Segmentation</h3>
+      <p>Our first design trunked every VLAN to the FortiGate and let it do all inter-VLAN routing. It was simple, but even traffic that needed no inspection, like staff VLANs talking to each other, crossed the uplink to the firewall and back. We regrouped the VLANs by trust level into VRFs: VLANs in the same VRF now route on the core switch, and only traffic between VRFs goes through the FortiGate to be inspected. That saved uplink bandwidth and firewall capacity without giving up control.</p>
     </div>
     <div class="lesson">
-      <h3>Knowing when to cut scope</h3>
-      <p>Wired 802.1X timed out against NPS. I traced it with the switch's AAA tests and packet captures on the server, then the team dropped wired 802.1X and kept RADIUS where it delivered value: VPN, corporate Wi-Fi and admin logins.</p>
+      <h3>Reaching DR when HQ is down</h3>
+      <p>The DR firewall could only be managed from the IT VLAN at HQ, which is useless in the exact disaster DR exists for. I added an IKEv2 dial-up VPN on the DR firewall itself so admins can get in directly.</p>
     </div>
     <div class="lesson">
       <h3>One name, one source of truth</h3>
