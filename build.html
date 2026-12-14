@@ -298,8 +298,8 @@ nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline}
       <p>Our first design trunked every VLAN to the FortiGate and let it do all inter-VLAN routing. It was simple, but even traffic that needed no inspection, like staff VLANs talking to each other, crossed the uplink to the firewall and back. We regrouped the VLANs by trust level into VRFs: VLANs in the same VRF now route on the core switch, and only traffic between VRFs goes through the FortiGate to be inspected. That saved uplink bandwidth and firewall capacity without giving up control.</p>
     </div>
     <div class="lesson">
-      <h3>Reaching DR when HQ is down</h3>
-      <p>The DR firewall could only be managed from the IT VLAN at HQ, which is useless in the exact disaster DR exists for. I added an IKEv2 dial-up VPN on the DR firewall itself so admins can get in directly.</p>
+      <h3>No single point of failure, switch or firewall</h3>
+      <p>We designed redundancy layer by layer, asking at each one what happens if this fails. Each access switch has LACP bundles to both cores, so a dead cable just shrinks the bundle and a dead core leaves the other path. The cores split HSRP and spanning-tree roles, spreading VLAN traffic across both. Each core connects to both FortiGates, and the HA pair takes over with sessions intact if the active unit loses a link. We applied the same thinking to servers: two Hyper-V hosts in a failover cluster, each wired to both cores, so if one host fails its VMs restart on the other.</p>
     </div>
     <div class="lesson">
       <h3>One name, one source of truth</h3>
