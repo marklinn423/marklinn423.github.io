@@ -302,8 +302,8 @@ nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline}
       <p>We designed redundancy layer by layer, asking at each one what happens if this fails. Each access switch has LACP bundles to both cores, so a dead cable just shrinks the bundle and a dead core leaves the other path. The cores split HSRP and spanning-tree roles, spreading VLAN traffic across both. Each core connects to both FortiGates, and the HA pair takes over with sessions intact if the active unit loses a link. We applied the same thinking to servers: two Hyper-V hosts in a failover cluster, each wired to both cores, so if one host fails its VMs restart on the other.</p>
     </div>
     <div class="lesson">
-      <h3>One name, one source of truth</h3>
-      <p>Device names had drifted between the diagram, the addressing sheet and the lab. I standardized on one naming scheme and rebuilt NetBox step by step from the diagram, so docs, monitoring and backups all match.</p>
+      <h3>Importance of Disaster Recovery Plan</h3>
+      <p>Redundancy covers a failed cable or server, but not a fire, flood or ransomware hitting the whole office. So we used Veeam to back up the full environment and send the copies over an IPsec tunnel to a separate DR site in Calgary, with firewall policy allowing only the backup traffic through. A read-only domain controller there keeps identity available. We also gave the DR firewall its own remote-access VPN, because in a real disaster there's no HQ network to manage it from. If the main office is lost, we restore from Calgary.</p>
     </div>
   </div>
 </div></section>
